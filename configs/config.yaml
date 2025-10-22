@@ -1,0 +1,44 @@
+seed: 42
+training:
+  epochs: 120
+  lr: 1.0e-4
+  batch_size: 32
+  weight_decay: 1.0e-5
+  score_weight: 0.02        # Score matching权重
+  num_workers: 0
+  val_interval: 1
+  # Early Stopping
+  early_stopping:
+    patience: 15
+    min_delta: 1.0e-4
+    restore_best: true
+
+model:
+  type: 'conditional_transformer'
+  conditional_transformer:
+    num_tokens: 64
+    num_cond_tokens: 128
+    embed_dim: 256
+    num_layers: 4
+    num_heads: 8
+    time_dim: 128
+    dropout: 0.1
+    num_cell_types: 10
+
+paths:
+  checkpoints: null
+  reports: null
+  processed: null
+
+dataset:
+  val_ratio: 0.1
+  test_ratio: 0.1
+
+highly_variable_genes:
+  n_top_genes: 5000
+
+simulate_degradation:
+  enable: true
+  three_prime_bias_strength: 0.6
+  dropout_rate: 0.35
+  noise_std: 0.3 
